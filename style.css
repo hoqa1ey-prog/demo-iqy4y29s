@@ -11,7 +11,7 @@ nav a{color:#e9dfc2;text-decoration:none;margin-inline-start:18px;font-size:14px
 .hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(230,200,114,.05) 0 2px,transparent 2px 90px)}
 .hero .in{position:relative;max-width:1080px;margin:auto;padding:64px 18px;display:grid;grid-template-columns:1.3fr 1fr;gap:34px;align-items:center}
 .hero h1{margin:0 0 14px;font-size:34px;line-height:1.6}.hero p{color:#d6deea;margin:0 0 24px;max-width:540px}
-.hero img.pt{width:100%;max-width:300px;justify-self:center;border-radius:14px;border:3px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.hero .pt{width:100%;max-width:300px;justify-self:center;border-radius:14px;border:3px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.4)}
 .btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy);padding:11px 24px;border-radius:8px;text-decoration:none;font-weight:700;margin:4px 0 4px 8px;font-size:15px}
 .btn.alt{background:transparent;border:1px solid var(--gold);color:var(--gold2)}
 .stats{background:#fff;border-bottom:1px solid #e6e1d2}.stats .in{max-width:1080px;margin:auto;padding:16px 18px;display:flex;flex-wrap:wrap;justify-content:space-around;gap:10px;font-size:14px;color:#47546a;text-align:center}
@@ -22,8 +22,15 @@ h2{font-size:25px;color:var(--navy);margin:0 0 6px}h2:after{content:"";display:b
 .card h3{margin:0 0 4px;color:var(--navy);font-size:18px}.card p{margin:0 0 6px;font-size:15px}.card a{color:var(--navy2);font-weight:700;text-decoration:none}
 .ic{width:42px;height:42px;border-radius:50%;background:var(--navy);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-family:"Noto Kufi Arabic";font-weight:700;margin-bottom:8px}
 .note{background:#fff8e3;border:1px solid #e6cf8a;border-radius:10px;padding:12px 16px;font-size:14px}
-.about{display:grid;grid-template-columns:1fr 2fr;gap:30px;align-items:start}.about img{width:100%;border-radius:14px;border:3px solid var(--gold)}
+.about{display:grid;grid-template-columns:1fr 2fr;gap:30px;align-items:start}.about .pt{width:100%;border-radius:14px;border:3px solid var(--gold)}
 .cta{background:var(--navy);color:#fff;text-align:center;padding:40px 18px}.cta h2{color:#fff;display:inline-block}.cta p{color:#cfd8e3}
 footer{background:#0a1626;color:#aebacb;padding:26px 18px;font-size:13px;text-align:center;line-height:2}footer a{color:var(--gold2)}
-@media(max-width:700px){.hero .in{grid-template-columns:1fr;padding:38px 18px}.hero h1{font-size:25px}.hero img.pt{max-width:220px;order:-1}.about{grid-template-columns:1fr}.about img{max-width:240px}nav a{margin-inline-start:11px}}
+@media(max-width:700px){.hero .in{grid-template-columns:1fr;padding:38px 18px}.hero h1{font-size:25px}.hero .pt{max-width:220px;order:-1}.about{grid-template-columns:1fr}.about .pt{max-width:240px}nav a{margin-inline-start:11px}}
 .stats span:before{content:"";display:inline-block;width:8px;height:8px;background:var(--gold);transform:rotate(45deg);margin-inline-end:8px}
+
+
+/* Photo protection */
+.pt{background-size:cover;background-position:center top;background-color:#0f2238;position:relative;-webkit-touch-callout:none;user-select:none;aspect-ratio:4/5}
+.pt::before{content:"مصطفى فوزى كلبوش";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-24deg);color:rgba(255,255,255,.30);font-size:18px;font-weight:700;white-space:nowrap;pointer-events:none;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.pt::after{content:"مصطفى فوزى كلبوش";position:absolute;bottom:8px;inset-inline-start:10px;color:rgba(255,255,255,.55);font-size:10px;pointer-events:none;z-index:2;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+html.hide-media [data-portrait]{visibility:hidden !important}
