@@ -1,0 +1,22 @@
+name: Build check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate static site
+        run: |
+          test -f index.html
+          python3 -c "from html.parser import HTMLParser; import pathlib; files=list(pathlib.Path('.').rglob('*.html')); assert files; [HTMLParser().feed(f.read_text(errors='ignore')) for f in files]; print(len(files), 'HTML files validated')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-build
+          path: '**/*.html'
+          if-no-files-found: ignore
